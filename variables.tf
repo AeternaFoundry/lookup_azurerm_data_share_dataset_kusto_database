@@ -10,6 +10,14 @@ EOT
     name     = string
     share_id = string
   }))
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.data_share_dataset_kusto_database_lookup : (
+        can(regex("^[\\w-]{2,90}$", v.name))
+      )
+    ])
+    error_message = "Dataset name can only contain number, letters, - and _, and must be between 2 and 90 characters long."
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
