@@ -4,11 +4,17 @@ Map of data_share_dataset_kusto_database_lookup, attributes below
 Required:
     - name
     - share_id
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name     = string
     share_id = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
